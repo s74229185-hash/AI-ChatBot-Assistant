@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Study Planner Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="glow glow1"></div><div class="glow glow2"></div>
+<header><a class="brand" href="#">✦ Study<span>Nova</span></a>
+<nav><a href="#dashboard">Dashboard</a><a href="#planner">Planner</a><a href="#assistant">AI Assistant</a></nav></header>
+<main>
+<section class="hero">
+<div><p class="eyebrow">YOUR SMART LEARNING COMPANION</p><h1>Plan smarter.<br><span>Learn better.</span></h1>
+<p class="lead">Organize your VTU exam preparation, track your progress, and revise with confidence.</p>
+<a class="primary" href="#planner">Create my study plan ↗</a></div>
+<div class="hero-card"><div class="orb">✦</div><p class="small">YOUR WEEKLY FOCUS</p><h2>One step at a time.</h2><div class="progress"><i></i></div><p class="muted">Build a steady and balanced study routine.</p></div>
+</section>
+<section id="dashboard"><div class="section-head"><div><p class="eyebrow">OVERVIEW</p><h2>Your study dashboard</h2></div><span class="tag">STUDENT SPACE</span></div>
+<div class="stats">
+<div class="stat"><span>📚</span><p>Subjects</p><strong id="subjectCount">5</strong><small>Ready to organize</small></div>
+<div class="stat"><span>⏱️</span><p>Study hours today</p><strong id="hours">0.0</strong><small>Hours logged</small></div>
+<div class="stat"><span>🎯</span><p>Target marks</p><strong id="target">85%</strong><small>Your personal goal</small></div>
+<div class="stat"><span>🔥</span><p>Study streak</p><strong id="streak">0 days</strong><small>Keep it consistent</small></div>
+</div></section>
+<section id="planner" class="two-col">
+<div class="panel"><p class="eyebrow">STUDY TRACKER</p><h2>Log your study time</h2>
+<label>Subject</label><select id="subject"><option>Mathematics</option><option>Computer Science</option><option>Database</option><option>Web Technology</option><option>English</option></select>
+<label>Hours studied</label><input id="studyHours" type="number" min="0.1" max="16" step="0.1" placeholder="e.g. 1.5">
+<button class="primary full" onclick="addStudy()">Add study session</button><p id="logMsg" class="hint"></p>
+<div class="divider"></div><h3>Subject progress</h3><div id="subjectProgress" class="progress-list"></div>
+</div>
+<div class="panel"><p class="eyebrow">EXAM GOALS</p><h2>Set your target</h2>
+<label>Target marks (%)</label><input id="targetInput" type="number" min="1" max="100" value="85">
+<button class="secondary full" onclick="saveTarget()">Save target</button>
+<div class="divider"></div><h3>Upcoming tasks</h3>
+<label>Assignment / topic</label><input id="taskName" placeholder="e.g. Revise Module 2">
+<label>Due date</label><input id="taskDate" type="date">
+<button class="secondary full" onclick="addTask()">Add task</button><ul id="taskList" class="task-list"></ul>
+</div></section>
+<section class="two-col">
+<div class="panel"><p class="eyebrow">WEAK TOPIC TRACKER</p><h2>Topics to revisit</h2>
+<label>Topic name</label><input id="weakName" placeholder="e.g. AVL rotations">
+<label>Confidence level</label><select id="confidence"><option value="1">1 - Need help</option><option value="2">2 - Difficult</option><option value="3">3 - Improving</option><option value="4">4 - Good</option><option value="5">5 - Confident</option></select>
+<button class="secondary full" onclick="addWeak()">Track weak topic</button><ul id="weakList" class="task-list"></ul></div>
+<div class="panel timer-panel"><p class="eyebrow">FOCUS MODE</p><h2>Focus timer</h2><div id="timer" class="timer">25:00</div><p class="muted">Focus for 25 minutes, then take a 5-minute break.</p>
+<div class="timer-actions"><button class="primary" onclick="startTimer()">Start</button><button class="secondary" onclick="pauseTimer()">Pause</button><button class="ghost" onclick="resetTimer()">Reset</button></div><p id="timerStatus" class="hint">Ready when you are.</p></div>
+</section>
+<section id="assistant" class="panel chat-panel"><p class="eyebrow">STUDY COMPANION</p><h2>Ask your AI study assistant</h2><p class="muted">Get revision ideas, study planning tips, and simple Kannada explanations.</p>
+<div class="suggestions"><button onclick="usePrompt('Make me a 10-day plan for my VTU exams.')">10-day VTU plan</button><button onclick="usePrompt('Explain a difficult topic in Kannada.')">Explain in Kannada</button><button onclick="usePrompt('How can I improve my focus?')">Focus tips</button><button onclick="usePrompt('Help me track weak topics.')">Weak topics</button></div>
+<div id="chatMessages" class="messages"><div class="bubble bot">Hi! Tell me what you are studying. I can help you plan revision and explain study techniques.</div></div>
+<div class="chat-input"><input id="chatInput" placeholder="Ask about your study plan..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="primary" onclick="sendMessage()">Send ↗</button></div>
+<p class="hint">Demo assistant: provides study-planning guidance and sample revision plans.</p>
+</section>
+<footer>StudyNova · Student Study Planner Assistant <span>Stay curious. Keep progressing.</span></footer>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>
